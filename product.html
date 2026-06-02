@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>美味菜單 - SEA CORNER Coastal Bistro & Bar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* 專屬您的兩兩一排排版樣式 */
+        .card-container { display: flex; flex-wrap: wrap; gap: 40px; justify-content: space-between; padding: 20px 40px; }
+        .card { width: calc(50% - 20px); background: #FFFFFF; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); display: flex; flex-direction: column; margin-bottom: 20px; }
+        .card-img img { width: 100%; height: 280px; object-fit: cover; border-bottom: 1px dashed #C3A270; }
+        .card-info { padding: 25px; flex-grow: 1; display: flex; flex-direction: column; }
+        .card-info h3 { color: #0B192C; font-size: 20px; margin-bottom: 12px; }
+        .card-info .desc { font-size: 14px; color: #666; margin-bottom: 15px; flex-grow: 1; }
+        .card-info .price { color: #C3A270; font-weight: bold; text-align: right; border-top: 1px dashed #C3A270; padding-top: 15px; }
+        .menu-category-title { color: #0B192C; font-size: 24px; margin: 50px 0 20px 40px; border-left: 4px solid #C3A270; padding-left: 15px; }
+    </style>
+</head>
+<body>
+    <header class="nav-container">
+        <div class="logo">SEA CORNER</div>
+        <nav>
+            <ul>
+                <li><a href="index.html">首頁</a></li>
+                <li><a href="about.html">關於我們</a></li>
+                <li><a href="news.html">最新消息</a></li>
+                <li><a href="product.html" class="active">美味菜單</a></li>
+                <li><a href="booking.html">線上訂位</a></li>
+                <li><a href="order.html">餐點訂購</a></li>
+                <li><a href="contact.html">聯絡我們</a></li>
+            </ul>
+        </nav>
+    </header>
+
+   <div id="page-product" class="page-section">
+            <div class="menu-dark-bg">
+                <div class="container">
+                    <div class="section-title-area">
+                        <p>Bistro & Bar Menu</p>
+                        <h2>海隅 19 道主題精選餐單</h2>
+                    </div>
+                    
+					
+                    <h3 class="menu-category-title">Starters │ 海岸前菜</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/香蒜奶油淡菜.png" alt="香蒜奶油淡菜"></div>
+                            <div class="product-info-box">
+                                <h3>① 香蒜奶油淡菜</h3>
+                                <p class="desc"><b>【海隅深夜經典】</b> 嚴選當季肥美現撈活淡菜，熗入白葡萄酒與法國頂級奶油文火細緻慢燉。蒜香乳香完美包裹，附現烤法式長棍麵包沾裹享用。這是今晚海風與營火間，最奢侈的開場白。</p>
+                                <div class="price-line">NT$ 320</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/酥炸魷魚圈.png" alt="酥炸魷魚圈"></div>
+                            <div class="product-info-box">
+                                <h3>② 酥炸魷魚圈</h3>
+                                <p class="desc"><b>【營火解壓必點】</b> 剛從黑潮捕獲的鮮嫩魷魚，輕裹一層極薄麵衣高溫秒炸。卡滋咬下的瞬間外酥內Q、甘甜鮮汁在口中爆發！佐以手工現調蜂蜜塔塔醬，酥脆不油膩，是深夜小酌最完美的靈魂伴侶。</p>
+                                <div class="price-line">NT$ 280</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海岸炸魚薯條.png" alt="海岸炸魚薯條"></div>
+                            <div class="product-info-box">
+                                <h3>③ 海岸炸魚薯條</h3>
+                                <p class="desc"><b>【公路旅行浪潮】</b> 嚴選肉質細緻無刺的深海魚排，裹上現調冰鎮啤酒麵糊炸至金黃。豆腐般雪白嫩滑的魚肉與美式香脆薯條相得益彰，擠上現榨青檸原汁，大口咬下，瞬間置身熱帶加州海灘。</p>
+                                <div class="price-line">NT$ 360</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炙燒鮪魚塔塔.png" alt="炙燒鮪魚塔塔"></div>
+                            <div class="product-info-box">
+                                <h3>④ 炙燒鮪魚塔塔</h3>
+                                <p class="desc"><b>【極致美學冷前菜】</b> 頂級黃鰭鮪魚切丁，經主廚微火炙燒鎖住豐厚油脂與煙燻香氣，拌入完熟酪梨與現切紅洋蔥。微酸柑橘油醋汁巧妙提鮮，冰爽綿密、層次繁複，在舌尖激盪出最華麗的黑潮交響樂。</p>
+                                <div class="price-line">NT$ 420</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Pasta │ 海風義大利麵</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/奶油干貝義大利麵.png" alt="奶油干貝義大利麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑤ 奶油干貝義大利麵</h3>
+                                <p class="desc"><b>【奢華頂級強打】</b> 特選杜蘭小麥麵條保有完美彈牙麵芯（Al Dente），裹滿帕瑪森乾酪與鮮奶油熬製的特濃白醬。上方霸氣鋪上兩顆微焦、內裡極致水嫩的北海道生食級巨型大干貝，乳香海味在口中交織出奢侈極限。</p>
+                                <div class="price-line">NT$ 480</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/蒜香白酒蛤蜊麵.png" alt="蒜香白酒蛤蜊麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑥ 蒜香白酒蛤蜊麵</h3>
+                                <p class="desc"><b>【不敗經典當家】</b> 最考驗火候的台意跨界清炒。爆香鮮蒜與朝天椒，熗入頂級白葡萄酒，激發出滿滿每日港口直送蛤蜊的原始甘甜。麵條徹底吸飽濃縮的海味原汁，清爽微辣，帶有濃烈且純粹的浪花香氣。</p>
+                                <div class="price-line">NT$ 420</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海膽奶油海鮮麵.png" alt="海膽奶油海鮮麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑦ 海膽奶油海鮮麵</h3>
+                                <p class="desc"><b>【老饕瘋狂推薦】</b> 首席主廚將日本頂級現磨海膽融化於鮮奶油中，慢火熬煮出極具視覺張力的金黃色醬汁。起鍋前加入大鮮蝦與時令海鮮翻炒，海膽的濃醇甘甜與海鮮的彈牙在口中化開，濃醇奢華令人無法自拔。</p>
+                                <div class="price-line">NT$ 560</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/辣味海鮮墨魚麵.png" alt="辣味海鮮墨魚麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑧ 辣味海鮮墨魚麵</h3>
+                                <p class="desc"><b>【深夜侵略極味】</b> 散發神秘魅力的純黑墨魚囊麵條。揉合主廚乾辣椒與現磨黑胡椒爆炒，帶出具有煙燻層次的微辣口感。豐富配料包含高溫嫩煎的沿海大草蝦與黑潮中卷，鮮辣過癮、海味十足，是搭配冰鎮精釀的終極殺手。</p>
+                                <div class="price-line">NT$ 520</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Mains │ 主廚主餐</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炭烤牛排套餐.png" alt="炭烤牛排套餐"></div>
+                            <div class="product-info-box">
+                                <h3>⑨ 炭烤牛排套餐</h3>
+                                <p class="desc"><b>【 Prime 級頂級饗宴】</b> 嚴選冷藏熟成原塊牛排，高溫炭火精準炙烤至完美的夢幻五分熟。瞬間鎖住濃郁炭香，內裡肉質呈現粉嫩多汁、入口即化。附爐烤香料時蔬與黑松露薯泥，灑上海鹽便是對靈魂的最高款待。</p>
+                                <div class="price-line">NT$ 780</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/爐烤迷迭香戰斧豬排.png" alt="爐烤迷迭香戰斧豬排"></div>
+                            <div class="product-info-box">
+                                <h3>⑩ 爐烤迷迭香戰斧豬排</h3>
+                                <p class="desc"><b>【職人舒肥巨獻】</b> 厚切帶骨台灣極品戰斧。經數小時低溫舒肥確保肉質極致軟嫩，塗抹新鮮迷迭香大蒜油，高溫爐烤出誘人的焦糖化脆皮。油脂豐厚、肉質肉汁飽滿極具彈性，佐以特製紅酒波特醬汁。</p>
+                                <div class="price-line">NT$ 680</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/香煎鮭魚海岸餐盤.png" alt="香煎鮭魚海岸餐盤"></div>
+                            <div class="product-info-box">
+                                <h3>⑪ 香煎鮭魚海岸餐盤</h3>
+                                <p class="desc"><b>【輕奢健康潮食】</b> 嚴選大西洋厚切鮭魚排，職人火候將魚皮煎至如洋芋片般香脆可口，內裡鮭魚肉保持在多汁粉嫩的完美熟度。底襯溫熱的藜麥沙拉與鮮嫩時蔬，佐以法式蒔蘿青醬，清爽無負擔。</p>
+                                <div class="price-line">NT$ 720</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炙燒海鮮拼盤.png" alt="炙燒海鮮拼盤"></div>
+                            <div class="product-info-box">
+                                <h3>⑫ 炙燒海鮮拼盤</h3>
+                                <p class="desc"><b>【海隅終極王牌】</b> 凝聚整片黑潮精華的華麗劇場！野生巨型草蝦、炙燒北海道干貝、現烤澎湖透抽與馬祖活淡菜齊聚一堂。純炭火高溫封汁不加繁複調味，輕灑海鹽與現榨黃金青檸汁，直擊食材的極致鮮甜原味。</p>
+                                <div class="price-line">NT$ 1,280</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Cocktails │ 微醺調酒</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海岸微醺.png" alt="海岸微醺"></div>
+                            <div class="product-info-box">
+                                <h3>⑬ 海岸微醺 Coast Breeze</h3>
+                                <p class="desc"><b>【網美必點冠軍】</b> 絕美蔚藍漸層重現夏日波光粼粼。倫敦乾琴酒（Gin）打底，融入藍柑橘酒與現榨青檸，最後注入細緻氣泡。微甜清爽、酸甜冰爽，自帶悠長海風感，今晚的微醺，從這裡開始。</p>
+                                <div class="price-line">NT$ 320</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/藍色珊瑚.png" alt="藍色珊瑚"></div>
+                            <div class="product-info-box">
+                                <h3>⑭ 藍色珊瑚 Blue Coral</h3>
+                                <p class="desc"><b>【島嶼度假私藏】</b> 彷彿將熱帶陽光直接裝進玻璃杯。古巴白蘭姆酒（Rum）微醺打底，迷幻海藍在杯中散開，大膽撞入濃郁椰奶與酸甜現榨鳳梨汁。口感滑順綿密、奶香熱帶果香四溢，是沙灘假期的代名詞。</p>
+                                <div class="price-line">NT$ 340</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/落日.png" alt="落日"></div>
+                            <div class="product-info-box">
+                                <h3>⑮ 落日 Sunset Wave</h3>
+                                <p class="desc"><b>【落日派對必備】</b> 致敬海隅最著名的魔幻日落餘暉。頂級伏特加（Vodka）基底完美調和熱情百香果與新鮮紅石榴柳橙汁。緋紅漸層如同漫天晚霞，微醺果香濃郁、酸甜開胃，是沙灘音樂派對的最佳良伴。</p>
+                                <div class="price-line">NT$ 330</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/月光海.png" alt="月光海"></div>
+                            <div class="product-info-box">
+                                <h3>⑯ 月光海 Moonlight Sea</h3>
+                                <p class="desc"><b>【深夜靈魂放空】</b> 捕捉銀色月光倒影在深夜海面的靜謐意境。龍舌蘭（Tequila）底注入新鮮荔枝原汁與接骨木花香，杯緣抹上一圈天然海鹽現打的輕盈慕斯。鹹甜交織、極具文青大人感，純粹而悠長。</p>
+                                <div class="price-line">NT$ 350</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Dessert │ 甜點</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海鹽焦糖巴斯克.png" alt="海鹽焦糖巴斯克"></div>
+                            <div class="product-info-box">
+                                <h3>⑰ 海鹽焦糖巴斯克</h3>
+                                <p class="desc"><b>【每日上限限量】</b> 法國頂級奶油乳酪高溫烘烤。誘人的微苦深焦糖外皮下，包裹著半熟濕潤、入口即化的細緻絲綢內餡。表面輕灑布列塔尼鹽之花提鮮，鹹甜交織、濃郁不膩，作為今晚酒食劇場的壓軸謝幕。</p>
+                                <div class="price-line">NT$ 220</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/椰香奶酪.png" alt="椰香奶酪"></div>
+                            <div class="product-info-box">
+                                <h3>⑱ 椰香奶酪</h3>
+                                <p class="desc"><b>【純手作不加一滴水】</b> 契合島嶼夏夜的極簡甜品。台灣在地鮮乳與南洋特選椰奶黃金調配，質地如同絲綢般滑嫩細緻，含在口中隨體溫溫柔化開。表面灑滿烤堅果碎與椰絲，兼具多層次香脆嚼感。</p>
+                                <div class="price-line">NT$ 180</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/熔岩巧克力蛋糕.png" alt="熔岩巧克力蛋糕"></div>
+                            <div class="product-info-box">
+                                <h3>⑲ 熔岩巧克力蛋糕</h3>
+                                <p class="desc"><b>【華麗的靈魂終章】</b> 70%法式苦甜巧克力海綿蛋糕體。用湯匙劃開的瞬間，溫熱濃郁的巧克力濃漿如熔岩般優雅流出。搭配一球冰涼的頂級香草冰淇淋，冰與火的雙重碰撞，在舌尖留下永恆的幸福感。</p>
+                                <div class="price-line">NT$ 260</div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div id="page-booking" class="page-section">
+            <div class="container">
+                <div class="section-title-area">
+                    <p>Reservation</p>
+                    <h2>線上座位預約</h2>
+                </div>
+                <div class="editorial-row">
+                    <div class="editorial-img-block">
+                        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80" alt="訂位說明">
+                    </div>
+                    <div class="editorial-text-block">
+                        <h3>✦ 席次預約與包場須知</h3>
+                        <p>海隅 SEA CORNER 為了提供最高規格的度假沉浸式氛圍，全店營位與 Bistro 景觀桌位皆採取半預約制。我們貼心規劃有『VIP全景落地窗靠海席』、『星空露天營火沙發區』以及『極簡微光工藝吧台』。週末靠海景觀席位極其熱門，誠摯建議饕客旅人們提早兩週鎖定。若您有求婚特殊布置或企業奢華包場需求，歡迎隨時聯絡專屬經理。</p>
+                    </div>
+></body>
+</html>

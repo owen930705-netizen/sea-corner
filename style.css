@@ -1,0 +1,500 @@
+/* ==========================================================================
+   SEA CORNER 核心奢華視覺樣式表 (v2 質感優化版)
+   ========================================================================== */
+
+/* 全域基礎重設 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "PingFang TC", "Heiti TC", "Microsoft JhengHei", Arial, sans-serif;
+}
+
+/* 菜單區大背景：換成質感、稍淺一點的深藍色 */
+.menu-dark-bg {
+    background-color: #1B2E4A; 
+    padding: 60px 0 100px 0;
+    color: #FFFFFF;
+}
+
+/* 讓開頭的菜單1與菜單2完美等寬、左右並排，且控制寬度 */
+.menu-header-images {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    margin-bottom: 40px;
+    width: 100%;
+}
+
+.menu-header-images img {
+    width: calc(50% - 10px); /* 扣除間距後精準平分 50% 寬度 */
+    max-width: 500px;        /* 關鍵限制：防止圖片過大撐破版面 */
+    height: auto;
+    border-radius: 6px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+/* 手機版自動改為上下堆疊，避免擠壓變形 */
+@media (max-width: 768px) {
+    .menu-header-images {
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu-header-images img {
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* 首頁主視覺：去掉原本的藍色，直接將「首頁圖.png」設定為全螢幕背景 */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    width: 100%;
+}
+
+/* 確保遮罩層也是滿版，才能把文字和按鈕完美鎖定在圖片正中央 */
+.hero-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-light);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    line-height: 1.7;
+}
+
+/* 導覽列樣式 (高一致性) */
+.nav-container {
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--accent-gold);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 60px;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container .logo {
+    color: var(--accent-gold);
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+}
+
+.nav-container nav ul {
+    display: flex;
+    list-style: none;
+}
+
+.nav-container nav ul li {
+    margin-left: 25px;
+}
+
+.nav-container nav ul li a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    padding: 8px 0;
+}
+
+.nav-container nav ul li a:hover,
+.nav-container nav ul li a.active {
+    color: var(--accent-gold);
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+/* 主體內容通用間距 */
+.content {
+    flex: 1;
+    padding: 60px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* 通用精美標頭 */
+.menu-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.menu-header h2 {
+    color: var(--accent-gold);
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    position: relative;
+    display: inline-block;
+    padding-bottom: 10px;
+}
+
+.menu-header h2::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 25%;
+    width: 50%;
+    height: 1px;
+    background-color: var(--accent-gold);
+}
+
+.menu-header p {
+    font-style: italic;
+    color: var(--text-dark);
+    margin-top: 10px;
+    font-size: 15px;
+}
+
+/* 通用精緻段落區塊 */
+.article-card {
+    background-color: var(--bg-sub);
+    border: 1px solid #1E293B;
+    padding: 45px;
+    border-radius: 8px;
+    max-width: 900px;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+}
+
+.article-card h3 {
+    color: #FFFFFF;
+    font-size: 22px;
+    margin-bottom: 20px;
+    border-left: 3px solid var(--accent-gold);
+    padding-left: 12px;
+}
+
+.article-card p {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin-bottom: 20px;
+    text-align: justify;
+}
+
+.article-card ul {
+    list-style-type: none;
+    padding-left: 5px;
+}
+
+.article-card ul li {
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-size: 15px;
+    display: flex;
+    align-items: center;
+}
+
+.article-card ul li::before {
+    content: "✦";
+    color: var(--accent-gold);
+    margin-right: 10px;
+}
+
+/* 關鍵：Flex 佈局餐點卡片區塊 */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start; /* 齊左排列更整齊不凌亂 */
+    gap: 30px;
+}
+
+.card {
+    background-color: var(--bg-sub);
+    border: 1px solid #1E293B;
+    border-radius: 8px;
+    width: calc(33.333% - 20px); /* 嚴格限制一排最多 3 張 */
+    min-width: 300px;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    border-color: var(--accent-gold);
+    box-shadow: 0 8px 25px rgba(197, 168, 128, 0.15);
+}
+
+.card-img {
+    width: 100%;
+    height: 240px;
+    overflow: hidden;
+}
+
+.card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    border-bottom: 2px dashed var(--accent-gold); /* 圖片與內文虛線相隔 */
+}
+
+.card:hover .card-img img {
+    transform: scale(1.05);
+}
+
+.card-info {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.card-info h3 {
+    color: #FFFFFF;
+    font-size: 19px;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+.card-info .desc {
+    color: var(--text-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    flex-grow: 1; /* 撐開高度使按鈕/價格對齊 */
+}
+
+.card-info .price {
+    color: var(--accent-gold);
+    font-weight: bold;
+    font-size: 18px;
+    text-align: right;
+    letter-spacing: 1px;
+}
+
+/* 頁尾區塊 (高度一致) */
+.footer {
+    background-color: var(--bg-nav);
+    border-top: 1px solid #1E293B;
+    padding: 35px 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+}
+
+.footer-copyright p {
+    color: var(--text-dark);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.footer-copyright .edu-notice {
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.footer-sns a {
+    color: var(--text-muted);
+    font-size: 20px;
+    margin-left: 25px;
+    transition: color 0.3s ease;
+}
+
+.footer-sns a:hover {
+    color: var(--accent-gold);
+}
+
+/* RWD 響應式優化 */
+@media (max-width: 992px) {
+    .card {
+        width: calc(50% - 15px); /* 中等螢幕一排 2 張 */
+    }
+}
+
+@media (max-width: 768px) {
+    .card {
+        width: 100%; /* 手機螢幕一排 1 張 */
+    }
+    .nav-container, .footer {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+        padding: 20px;
+    }
+    .nav-container nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-container nav ul li {
+        margin: 5px 12px;
+    }
+}
+/* =========================
+   訂位按鈕
+========================= */
+
+.submit-btn {
+    display: inline-block;
+    padding: 14px 42px;
+    background: transparent;
+    border: 1px solid #0B192C;
+    color: #0B192C;
+
+    font-size: 14px;
+    letter-spacing: 2px;
+    font-weight: 500;
+
+    cursor: pointer;
+
+    transition: all 0.4s ease;
+
+    position: relative;
+    overflow: hidden;
+}
+
+/* Hover 特效 */
+.submit-btn:hover {
+    background-color: #0B192C;
+    color: #F5F1EA;
+
+    transform: translateY(-3px);
+
+    box-shadow: 0 10px 25px rgba(11, 25, 44, 0.15);
+}
+
+/* 點擊效果 */
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* 置中 */
+.reservation-form {
+    text-align: center;
+}
+.booking-rules {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.rule-card {
+    background: #FAFAFA;
+    border: 1px solid rgba(195,162,112,0.2);
+    border-radius: 10px;
+    padding: 28px;
+    transition: all 0.35s ease;
+}
+
+.rule-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+    border-color: #C3A270;
+}
+
+.rule-card i {
+    font-size: 24px;
+    color: #C3A270;
+    margin-bottom: 15px;
+}
+
+.rule-card h4 {
+    color: #0B192C;
+    font-size: 18px;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+}
+
+.rule-card p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.8;
+}
+/* =========================
+   訂位須知升級版樣式
+========================= */
+
+.booking-notice {
+    width: 100%;
+}
+
+.booking-notice h3 {
+    color: #0B192C;
+    font-size: 22px;
+    margin-bottom: 30px;
+    border-left: 4px solid #C3A270;
+    padding-left: 15px;
+    letter-spacing: 2px;
+}
+.booking-notice {
+    background: #0B192C;
+    color: #F4F1EA;
+    padding: 40px;
+    border-radius: 10px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.25);
+    border: 1px solid rgba(195,162,112,0.2);
+}
+.booking-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.booking-list li {
+    padding: 18px 0;
+    border-bottom: 1px solid rgba(195,162,112,0.15);
+    line-height: 1.9;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    position: relative;
+    padding-left: 26px;
+}
+
+.booking-list li span {
+    color: #C3A270;
+    font-weight: 600;
+}
+.booking-list li::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #C3A270;
+    font-size: 12px;
+}
+
+/* 整體區塊質感提升 */
+
+.editorial-row {
+    align-items: flex-start;
+    padding: 50px;
+}
+
+/* 圖片更高級 */
+
+.editorial-img-block {
+    height: 520px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.editorial-img-block img {
+    transition: transform 0.6s ease;
+}
+
+.editorial-img-block:hover img {
+    transform: scale(1.05);
+}

@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海隅 SEA CORNER | Beach · Camp · Bistro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+		/* 關於我們區塊的質感優化 */
+#page-about {
+    padding: 100px 0;
+    background-color: #fcfbfa; /* 換成極淡的米白色，更有度假感 */
+}
+
+.editorial-row {
+    display: flex;
+    align-items: flex-start; /* 讓頂部對齊 */
+    gap: 50px; /* 拉開圖與字的距離 */
+}
+
+.editorial-img-block {
+    flex: 1;
+}
+
+.editorial-img-block img {
+    width: 100%;
+    border-radius: 12px; /* 給圖片一點圓角，看起來更柔和微奢華 */
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05); /* 淡淡的陰影，增加立體感 */
+}
+
+.editorial-text-block {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* 創立年份小標籤 */
+.est-year {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+    color: #bfa15f; /* 質感金/大地色系 */
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.editorial-text-block h3 {
+    font-size: 1.8rem;
+    color: #2c3e50;
+    margin-bottom: 20px;
+}
+
+.lead-text {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #666;
+    margin-bottom: 35px;
+}
+
+/* 三大核心排版：解決右側空洞 */
+.core-features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr); /* 橫向分成三格 */
+    gap: 20px;
+    border-top: 1px solid #eee; /* 加一條淡淡的水平分割線 */
+    padding-top: 30px;
+}
+
+.feature-item {
+    text-align: left;
+}
+
+.feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-item h4 {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.feature-item p {
+    font-size: 0.88rem;
+    color: #888;
+    line-height: 1.5;
+}
+
+/* RWD 響應式手機版優化 */
+@media (max-width: 768px) {
+    .editorial-row {
+        flex-direction: column;
+    }
+    .core-features {
+        grid-template-columns: 1fr; /* 手機版變成垂直一列 */
+        gap: 25px;
+    }
+}
+        /* ==========================================================================
+           海隅 SEA CORNER 品牌視覺核心樣式表 (暖調輕奢海風)
+           ========================================================================== */
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background-color: #F4F1EA; /* 輕奢大氣米白 */
+            color: #333333;
+            font-family: "Noto Serif TC", "Playfair Display", "PingFang TC", serif;
+            line-height: 1.8;
+            letter-spacing: 0.05em;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        /* 穿透感半透明頂級導覽列 */
+        .nav-container {
+            background-color: rgba(11, 25, 44, 0.95); /* 暮色深海藍 */
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(195, 162, 112, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 80px;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container .logo-area {
+            display: flex;
+            flex-direction: column;
+        }
+        .nav-container .logo-main {
+            color: #D4AF37;
+            font-size: 20px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+        .nav-container .logo-sub {
+            color: #FFFFFF;
+            font-size: 11px;
+            letter-spacing: 2px;
+            margin-top: 2px;
+        }
+        .nav-container nav ul {
+            display: flex;
+            list-style: none;
+        }
+        .nav-container nav ul li {
+            margin-left: 35px;
+        }
+        .nav-container nav ul li button {
+            background: none;
+            border: none;
+            color: #E2E8F0;
+            font-family: inherit;
+            font-size: 14px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            padding: 5px 0;
+        }
+        .nav-container nav ul li button:hover,
+        .nav-container nav ul li button.active {
+            color: #C3A270; /* 晨曦暖金 */
+            border-bottom: 2px solid #C3A270;
+        }
+        /* 頁面切換動畫 */
+        .page-section {
+            display: none;
+            animation: fadeInPage 0.6s ease forwards;
+        }
+        .page-section.active-page {
+            display: block;
+        }
+        @keyframes fadeInPage {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title-area {
+            text-align: center;
+            margin: 60px 0 50px 0;
+        }
+        .section-title-area p {
+            color: #C3A270;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+        .section-title-area h2 {
+            color: #0B192C;
+            font-size: 28px;
+            font-weight: 600;
+            letter-spacing: 4px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+        }
+        .features-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        .feature-item-card {
+            flex: 1;
+            min-width: 300px;
+            background-color: #FFFFFF;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        .feature-item-card:hover { transform: translateY(-5px); }
+        .feature-card-img { height: 230px; width: 100%; overflow: hidden; }
+        .feature-card-img img { width: 100%; height: 100%; object-fit: cover; border-bottom: 1px dashed rgba(195, 162, 112, 0.3); }
+        .feature-card-body { padding: 30px 25px; }
+        .feature-card-body h3 { color: #0B192C; font-size: 18px; margin-bottom: 12px; font-weight: 600; }
+        .feature-card-body p { color: #666666; font-size: 14px; line-height: 1.7; text-align: justify; }
+
+        /* ==========================================================================
+           美味菜單頁新增與修改樣式 (並排圖片區與底色修改)
+           ========================================================================== */
+        .menu-dark-bg {
+            background-color: #1B2E4A; /* 質雅、稍淺一點的深藍色 */
+            padding: 60px 0 100px 0;
+            color: #FFFFFF;
+        }
+        .menu-dark-bg .section-title-area h2 {
+            color: #FFFFFF;
+        }
+        .menu-header-images {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        .menu-header-images img {
+            width: calc(50% - 10px);
+            max-width: 540px;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+        }
+        .menu-category-title {
+            color: #C3A270;
+            font-size: 22px;
+            letter-spacing: 3px;
+            margin: 60px 0 30px 0;
+            border-left: 4px solid #C3A270;
+            padding-left: 15px;
+            text-transform: uppercase;
+            width: 100%;
+            font-weight: 600;
+        }
+        .card-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px 40px;
+            justify-content: space-between;
+        }
+        .menu-product-card {
+            width: calc(50% - 20px);
+            min-width: 340px;
+            background-color: #081220;
+            border-radius: 6px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(195, 162, 112, 0.1);
+        }
+        .menu-product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(195, 162, 112, 0.25);
+            border-color: #C3A270;
+        }
+        .product-img-box {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+        }
+        .product-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-bottom: 1px dashed rgba(195, 162, 112, 0.3);
+        }
+        .product-info-box {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+        .product-info-box h3 {
+            color: #FFFFFF;
+            font-size: 20px;
+            font-weight: 400;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+        .product-info-box .desc {
+            color: #A1A1AA;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            flex-grow: 1;
+            text-align: justify;
+            font-weight: 300;
+        }
+        .product-info-box .price-line {
+            color: #C3A270;
+            font-size: 17px;
+            font-weight: 600;
+            text-align: right;
+            border-top: 1px dashed rgba(161, 161, 170, 0.2);
+            padding-top: 12px;
+        }
+        /* 圖文交錯排版風格 */
+        .editorial-row {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 70px;
+            background: #FFFFFF;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 25px rgba(0,0,0,0.03);
+        }
+        .editorial-row.reverse { flex-direction: row-reverse; }
+        .editorial-img-block { flex: 1; height: 380px; overflow: hidden; border-radius: 4px; }
+        .editorial-img-block img { width: 100%; height: 100%; object-fit: cover; border-bottom: 1px dashed rgba(195, 162, 112, 0.3); }
+        .editorial-text-block { flex: 1.2; }
+        .editorial-text-block h3 { color: #0B192C; font-size: 22px; margin-bottom: 15px; border-left: 3px solid #C3A270; padding-left: 15px; }
+        .editorial-text-block p { color: #666666; font-size: 15px; line-height: 1.8; text-align: justify; }
+
+        /* ==========================================================================
+           預約須知與訂購表單樣式
+           ========================================================================== */
+        .booking-notice-wrapper {
+            background-color: #FFFFFF;
+            border: 1px solid #E4E4E7;
+            border-radius: 12px;
+            padding: 50px 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 60px;
+        }
+        .booking-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px 40px;
+            padding: 0;
+            margin: 0;
+        }
+        .booking-list li {
+            display: flex;
+            align-items: flex-start;
+            background: #F8F9FA;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 3px solid #C3A270;
+            transition: all 0.3s ease;
+        }
+        .booking-list li:hover {
+            transform: translateY(-3px);
+            background: #FFFFFF;
+            box-shadow: 0 5px 15px rgba(195, 162, 112, 0.15);
+            border-left-color: #0B192C;
+        }
+        .booking-list li i {
+            color: #C3A270;
+            font-size: 20px;
+            margin-right: 18px;
+            margin-top: 3px;
+            width: 24px;
+            text-align: center;
+        }
+        .booking-list li h4 {
+            color: #0B192C;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            letter-spacing: 1px;
+        }
+        .booking-list li p {
+            color: #555555;
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            text-align: justify;
+        }
+        .booking-list li p span {
+            color: #B29160;
+            font-weight: 600;
+            border-bottom: 1px dashed #B29160;
+            padding-bottom: 2px;
+            margin: 0 2px;
+        }
+
+        .order-box {
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+            background-color: #FFFFFF;
+            border-radius: 12px;
+            padding: 45px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border: 1px solid #E4E4E7;
+        }
+        .form-group { margin-bottom: 25px; }
+        .form-group label {
+            display: block;
+            text-align: left;
+            width: 100%;
+            margin-bottom: 10px;
+            color: #1B263B;
+            font-size: 16px;
+            font-weight: 600;
+        }
+        .form-control {
+            width: 100%; padding: 14px 15px; background-color: #F8F9FA; border: 1px solid #E4E4E7;
+            border-radius: 6px; color: #333333; font-size: 14px; font-family: inherit; transition: border-color 0.3s;
+        }
+        .form-control:focus { outline: none; border-color: #C3A270; background-color: #FFFFFF; }
+        
+        .date-picker-custom { position: relative; }
+        .date-picker-custom:invalid::before {
+            content: "年 / 月 / 日";
+            color: #999999;
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: #F8F9FA;
+            width: calc(100% - 40px);
+            pointer-events: none;
+        }
+
+        .btn-submit-order {
+            width: 100%; background-color: #0B192C; color: #FFFFFF; border: none; padding: 16px;
+            font-size: 15px; font-weight: 600; letter-spacing: 2px; cursor: pointer; border-radius: 6px; transition: background-color 0.3s;
+        }
+        .btn-submit-order:hover { background-color: #162A45; }
+        .btn-submit-order:disabled { background-color: #94A3B8; cursor: not-allowed; }
+
+        /* 聯絡我們樣式 */
+        .contact-row-light {
+            background: #FFFFFF;
+            border: 1px solid #E4E4E7;
+            border-radius: 8px;
+            padding: 30px 40px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: all 0.3s ease;
+        }
+        .contact-row-light:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(195, 162, 112, 0.1);
+            border-color: #C3A270;
+        }
+        .contact-left-box {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+        .contact-icon-circle {
+            width: 55px;
+            height: 55px;
+            background: #F8F9FA;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(195, 162, 112, 0.3);
+        }
+        .contact-icon-circle i { font-size: 22px; color: #C3A270; }
+        .contact-text-box h3 { color: #0B192C; font-size: 18px; font-weight: 600; margin-bottom: 4px; letter-spacing: 1px; }
+        .contact-text-box p { color: #666666; font-size: 14px; margin: 0; }
+        .btn-contact-action {
+            background-color: #0B192C; color: #FFFFFF; border: none; padding: 12px 30px;
+            font-size: 13px; font-weight: 600; letter-spacing: 2px; border-radius: 4px;
+            cursor: pointer; transition: all 0.3s; text-decoration: none; display: inline-block;
+        }
+        .btn-contact-action:hover { background-color: #C3A270; color: #FFFFFF; }
+        .full-width-map { margin-top: 40px; background: #FFFFFF; border: 1px solid #E4E4E7; padding: 12px; height: 400px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
+
+        .footer {
+            background-color: #0B192C; color: #FFFFFF; padding: 40px 80px;
+            display: flex; justify-content: space-between; align-items: center; border-top: 2px solid #C3A270;
+        }
+        .footer-copyright p { color: #94A3B8; font-size: 13px; }
+        .footer-copyright .edu-notice { color: #C3A270; font-size: 13px; margin-top: 4px; font-weight: 500; }
+        .footer-sns a { color: #94A3B8; font-size: 18px; margin-left: 25px; transition: color 0.3s; }
+        .footer-sns a:hover { color: #C3A270; }
+
+        @media (max-width: 1024px) {
+            .menu-product-card { width: 100%; }
+            .menu-header-images { flex-direction: column; align-items: center; }
+            .menu-header-images img { width: 100%; max-width: 100%; }
+            .editorial-row, .editorial-row.reverse { flex-direction: column; gap: 30px; padding: 25px; }
+            .editorial-img-block { width: 100%; height: 280px; }
+            .nav-container, .footer { padding: 20px 40px; }
+            .contact-row-light { flex-direction: column; gap: 20px; text-align: center; }
+            .contact-left-box { flex-direction: column; gap: 15px; }
+        }
+        @media (max-width: 900px) {
+            .booking-list { grid-template-columns: 1fr; gap: 20px; }
+            .booking-notice-wrapper { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="nav-container">
+        <div class="logo-area">
+            <span class="logo-main">海隅</span>
+            <span class="logo-sub">SEA CORNER</span>
+        </div>
+        <nav>
+            <ul>
+                <li><button onclick="switchPage('home')" id="btn-home" class="active">首頁</button></li>
+                <li><button onclick="switchPage('about')" id="btn-about">關於我們</button></li>
+                <li><button onclick="switchPage('news')" id="btn-news">最新消息</button></li>
+                <li><button onclick="switchPage('product')" id="btn-product">美味菜單</button></li>
+                <li><button onclick="switchPage('booking')" id="btn-booking">預約須知</button></li>
+                <li><button onclick="switchPage('order')" id="btn-order">餐點訂購</button></li>
+                <li><button onclick="switchPage('contact')" id="btn-contact">聯絡我們</button></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div id="page-home" class="page-section active-page">
+            
+            <div class="container" style="max-width: 1500px; margin: 0 auto; padding: 0 10px; box-sizing: border-box;">
+                <div class="section-title-area" style="text-align: center; margin-top: 50px; margin-bottom: -10px;">
+                    <p style="font-size: 14px; letter-spacing: 4px; color: #C3A270;">Welcome</p>
+                    <h2 style="font-size: 34px; letter-spacing: 5px; color: #0B192C;">歡迎蒞臨海隅</h2>
+                </div>
+            </div>
+
+            <div style="width: 100%; padding: 55px 0 5px 0; background-color: #F4F1EA; box-sizing: border-box;">
+                <div 
+                    class="floating-card"
+                    style="max-width: 1500px; margin: 0 auto; background-color: #111E30; border: 1px solid rgba(195, 162, 112, 0.2); border-radius: 20px; overflow: hidden; box-shadow: 0 25px 60px rgba(11, 25, 44, 0.2); box-sizing: border-box; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: pointer;"
+                >
+                    <img src="images/首頁圖.png" alt="夜間體驗" style="width: 100%; height: auto; max-height: 750px; object-fit: cover; display: block;">
+                </div>
+            </div>
+
+            <section 
+                class="floating-card"
+                style="text-align: center; margin-top: 40px; margin-bottom: 100px; padding: 100px 60px; max-width: 1500px; margin-left: auto; margin-right: auto; background-color: #111E30; border: 1px solid rgba(195, 162, 112, 0.2); border-radius: 20px; box-shadow: 0 25px 60px rgba(11, 25, 44, 0.25); box-sizing: border-box; transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); cursor: default;"
+            >
+                <h2 style="color: #FFFFFF; font-size: 56px; font-weight: 400; letter-spacing: 10px; margin-bottom: 20px; font-family: 'Playfair Display', serif; text-shadow: 0 2px 12px rgba(0,0,0,0.3);">Escape to SEA CORNER</h2>
+                <div style="color: #C3A270; font-size: 20px; letter-spacing: 7px; margin-bottom: 45px; font-style: italic; font-weight: 600; text-shadow: 0 1px 5px rgba(0,0,0,0.2);">Beach · Camp · Bistro</div>
+                <p style="color: #E5E3DC; font-size: 18px; line-height: 2.5; font-weight: 300; margin-bottom: 60px; text-align: justify; letter-spacing: 0.08em; max-width: 950px; margin-left: auto; margin-right: auto; padding: 0 20px;">「在海風與營火之間，享受最自由的夜晚。拋開都市的繁重枷鎖，聽著海浪的潮汐頻率，點燃深夜的裊裊篝火，與重要的人共譜一場專屬沿海的奢華避風港之旅。」</p>
+                <div style="display: flex; gap: 35px; justify-content: center;">
+                    <button onclick="switchPage('product')" class="btn-gold" style="padding: 20px 60px; font-size: 16px; font-weight: 600; letter-spacing: 3px; border-radius: 8px; border: none; background-color: #C3A270; color: #FFFFFF; box-shadow: 0 6px 20px rgba(195, 162, 112, 0.35); cursor: pointer;">查看菜單</button>
+                    <button onclick="switchPage('booking')" class="btn-trans" style="padding: 20px 60px; font-size: 16px; font-weight: 600; letter-spacing: 3px; color: #FFFFFF; border: 1px solid rgba(255, 255, 255, 0.6); background: transparent; border-radius: 8px; transition: all 0.3s ease; cursor: pointer;" onmouseover="this.style.background='#FFFFFF'; this.style.color='#111E30';" onmouseout="this.style.background='transparent'; this.style.color='#FFFFFF';">訂位須知</button>
+                </div>
+            </section>
+
+            <div class="container" style="max-width: 1500px; margin: 0 auto; padding: 0 10px; box-sizing: border-box;">
+                <div class="section-title-area" style="text-align: center; margin-bottom: 60px;">
+                    <p style="font-size: 14px; letter-spacing: 4px; color: #C3A270;">Our Features</p>
+                    <h2 style="font-size: 34px; letter-spacing: 5px;">海隅特色空間</h2>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-item-card">
+                        <div class="feature-card-img">
+                            <img src="images/首頁圖1.png" alt="海岸夜宴">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3>海岸夜宴</h3>
+                            <p>棕櫚樹與暖光包圍的海岸餐桌上,紅酒的微醺與海浪聲交織成最迷人的風景。從夕陽餘暉到湛藍夜空，SEA CORNER的每一道料理都像為此刻而誕生。</p>
+                        </div>
+                    </div>
+                    <div class="feature-item-card">
+                        <div class="feature-card-img">
+                            <img src="images/首頁圖2.png" alt="精選料理">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3>漫步月光海岸</h3>
+                            <p>月光灑落在寧靜海岸，浪潮輕輕拍打沙灘，遠方山景與海岸線勾勒出最動人的夜色。牽著彼此漫步海邊，在海風與月色之間，收藏屬於兩人的浪漫時刻。</p>
+                        </div>
+                    </div>
+                    <div class="feature-item-card">
+                        <div class="feature-card-img">
+                            <img src="images/首頁圖3.png" alt="夜間體驗">
+                        </div>
+                        <div class="feature-card-body">
+                            <h3>海景私人包廂</h3>
+                            <p>大片落地海景映照著金色夕陽，柔和燭光與木質空間交織出專專屬於夜晚的奢華氛圍。在海浪聲陪伴下，享受一場遠離喧囂、只屬於自己的靜謐海岸時光。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+      <div id="page-about" class="page-section">
+    <div class="container">
+        <div class="section-title-area">
+            <p class="subtitle">Our Story</p>
+            <h2>關於海隅的故事</h2>
+        </div>
+        
+        <div class="editorial-row">
+            <div class="editorial-img-block">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=80" alt="海隅起源">
+            </div>
+            
+            <div class="editorial-text-block">
+                <span class="est-year">EST. 2026</span>
+                <h3>✦ 緣起：在海浪與營火間找回自由</h3>
+                <p class="lead-text">
+                    海隅 SEA CORNER 誕生於幾位熱愛沿海曠野與奢華餐飲的創辦團隊之手。我們發現都市生活步調太過緊湊，人們鮮少有機會能真正靜下來聽聽自然的呼喚。因此，我們在海岸的第一排角落，期盼打造出一個無法取代的沉浸式度假新美學。
+                </p>
+                
+                <div class="core-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">🌊</div>
+                        <h4>Beach 潮灘</h4>
+                        <p>細聽海浪的呢喃，感受與自然毫無邊界的貼近。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🔥</div>
+                        <h4>Camp 露營</h4>
+                        <p>奢華帳篷與營火，點亮海岸線最浪漫的夜空。</p>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">🥂</div>
+                        <h4>Bistro 餐酒</h4>
+                        <p>精緻餐點與微醺調酒，在海風中味蕾優雅釋放。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+        <div id="page-news" class="page-section menu-dark-bg">
+            <div class="container">
+                <div class="section-title-area">
+                    <p>LATEST EVENTS</p>
+                    <h2>最新活動公告</h2>
+                </div>
+                
+                <div class="editorial-row" style="margin-bottom: 50px; background: #F4F1EA; border: 1px solid rgba(11, 25, 44, 0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                    <div class="editorial-img-block" style="border-radius: 8px 0 0 8px;">
+                        <img src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=800&q=80" alt="海灘電影院">
+                    </div>
+                    <div class="editorial-text-block" style="padding: 10px;">
+                        <div style="border-bottom: 2px solid #C3A270; padding-bottom: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3 style="color: #0B192C; font-size: 20px; margin: 0; border: none; padding: 0;"><i class="fas fa-film" style="color: #C3A270; margin-right: 8px;"></i>Beach Cinema Night</h3>
+                            <span style="color: #B29160; font-size: 13px; font-weight: 600; background: rgba(11, 25, 44, 0.05); padding: 2px 10px; border-radius: 20px; border: 1px solid rgba(11, 25, 44, 0.1);">2026.06.15 (六) 19:30</span>
+                        </div>
+                        <p style="color: #444444; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">
+                            <b> ✦  夏日限定：星空海灘露天電影院</b><br>
+                            <b>活動地點 │ SEA CORNER 海隅沙灘區</b><br>
+                            在晚風吹拂與海浪聲陪伴下，海隅沙灘劇場正式開演。現場架設大型戶外投影布幕，搭配舒適懶骨頭沙發，打造最浪漫的海邊觀影體驗。
+                        </p>
+                        <ul class="booking-list" style="grid-template-columns: 1fr; gap: 10px;">
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-star" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動內容</h4><p style="color:#555555; font-size: 13px;">海灘電影放映、沙灘懶骨頭座位、營火與燭光佈置、電影特調。</p></div></li>
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-heart" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動亮點</h4><p style="color:#555555; font-size: 13px;"><span>星空 × 海浪 × 電影</span> 的沉浸體驗，適合情侶約會與朋友聚會。</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="editorial-row reverse" style="margin-bottom: 50px; background: #F4F1EA; border: 1px solid rgba(11, 25, 44, 0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                    <div class="editorial-img-block" style="border-radius: 0 8px 8px 0;">
+                        <img src="https://images.unsplash.com/photo-1510312305653-8ed496efae75?auto=format&fit=crop&w=800&q=80" alt="月光營火夜">
+                    </div>
+                    <div class="editorial-text-block" style="padding: 10px;">
+                        <div style="border-bottom: 2px solid #C3A270; padding-bottom: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3 style="color: #0B192C; font-size: 20px; margin: 0; border: none; padding: 0;"><i class="fas fa-fire" style="color: #C3A270; margin-right: 8px;"></i>Moonlight Bonfire Night</h3>
+                            <span style="color: #B29160; font-size: 13px; font-weight: 600; background: rgba(11, 25, 44, 0.05); padding: 2px 10px; border-radius: 20px; border: 1px solid rgba(11, 25, 44, 0.1);">每週五、六 20:00</span>
+                        </div>
+                        <p style="color: #444444; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">
+                            <b> ✦  圍坐火光間，享受音樂與海風</b><br>
+                            <b>活動地點 │ SEA CORNER 海灘營火區</b><br>
+                            當夜幕降臨，海邊升起溫馨營火。圍坐在火光之間，享受海風、不插電吉他旋律與微醺時光。現場提供烤棉花糖與輕食小點，打造最療癒的夏日夜晚。
+                        </p>
+                        <ul class="booking-list" style="grid-template-columns: 1fr; gap: 10px;">
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-star" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動內容</h4><p style="color:#555555; font-size: 13px;">沙灘營火體驗、棉花糖烘烤、現場 Chill 音樂播放、限定營火特調。</p></div></li>
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-heart" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動亮點</h4><p style="color:#555555; font-size: 13px;"><span>氛圍感滿分</span> 的夜間舒壓活動，是夏日來到海邊必拍的浪漫場景。</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="editorial-row" style="margin-bottom: 50px; background: #F4F1EA; border: 1px solid rgba(11, 25, 44, 0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                    <div class="editorial-img-block" style="border-radius: 8px 0 0 8px;">
+                        <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=800&q=80" alt="星空露營體驗">
+                    </div>
+                    <div class="editorial-text-block" style="padding: 10px;">
+                        <div style="border-bottom: 2px solid #C3A270; padding-bottom: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3 style="color: #0B192C; font-size: 20px; margin: 0; border: none; padding: 0;"><i class="fas fa-campground" style="color: #C3A270; margin-right: 8px;"></i>Beach Camping Experience</h3>
+                            <span style="color: #B29160; font-size: 13px; font-weight: 600; background: rgba(11, 25, 44, 0.05); padding: 2px 10px; border-radius: 20px; border: 1px solid rgba(11, 25, 44, 0.1);">2026 暑期限定</span>
+                        </div>
+                        <p style="color: #444444; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">
+                            <b> ✦  把夜晚留給海浪與浪漫星空</b><br>
+                            <b>活動時間 │ 15:00 Check In │ 翌日 11:00 Check Out</b><br>
+                            海隅推出暑期限定海邊懶人露營，提供美學風格帳篷、浪漫營燈與精緻戶外晚餐。在潮汐聲陪伴下入眠，隔日早晨在海景第一排中優雅醒來享用早餐。
+                        </p>
+                        <ul class="booking-list" style="grid-template-columns: 1fr; gap: 10px;">
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-star" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動內容</h4><p style="color:#555555; font-size: 13px;">豪華懶人露營帳篷、戶外海邊晚餐套餐、星空燈飾區、翌日海景早餐。</p></div></li>
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-heart" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動亮點</h4><p style="color:#555555; font-size: 13px;">主打 <span>免裝備奢華露營</span>，極致貼近海岸的頂級野奢假期。</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="editorial-row reverse" style="margin-bottom: 60px; background: #F4F1EA; border: 1px solid rgba(11, 25, 44, 0.1); box-shadow: 0 10px 25px rgba(0,0,0,0.25);">
+                    <div class="editorial-img-block" style="border-radius: 0 8px 8px 0;">
+                        <img src="https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=800&q=80" alt="DJ Party">
+                    </div>
+                    <div class="editorial-text-block" style="padding: 10px;">
+                        <div style="border-bottom: 2px solid #C3A270; padding-bottom: 8px; margin-bottom: 15px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <h3 style="color: #0B192C; font-size: 20px; margin: 0; border: none; padding: 0;"><i class="fas fa-music" style="color: #C3A270; margin-right: 8px;"></i>Sunset Chill DJ Party</h3>
+                            <span style="color: #B29160; font-size: 13px; font-weight: 600; background: rgba(11, 25, 44, 0.05); padding: 2px 10px; border-radius: 20px; border: 1px solid rgba(11, 25, 44, 0.1);">07.05 (日) 16:30</span>
+                        </div>
+                        <p style="color: #444444; font-size: 14px; line-height: 1.7; margin-bottom: 15px;">
+                            <b> ✦  夕陽落下的瞬間，音樂正式響起</b><br>
+                            <b>活動地點 │ SEA CORNER 海景露台區 ── Dress Code │ White & Beige</b><br>
+                            特邀海島風格 DJ 現場演出，以 Lo-fi 與 Chill Beats 打造最放鬆的海岸派對。搭配限定 Sunset 特調與現撈海鮮輕食，讓整個夏日午後沉浸在自由與微醺中。
+                        </p>
+                        <ul class="booking-list" style="grid-template-columns: 1fr; gap: 10px;">
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-star" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動內容</h4><p style="color:#555555; font-size: 13px;">海景 DJ 現場演出、Sunset Cocktail 特調、打卡燈飾與網美拍照區。</p></div></li>
+                            <li style="padding: 10px 15px; background: #EFECE6; border-left-color: #C3A270;"><i class="fas fa-heart" style="font-size: 14px;"></i><div><h4 style="color:#0B192C; font-size: 14px; margin-bottom: 2px;">活動亮點</h4><p style="color:#555555; font-size: 13px;"><span>夕陽 × 音樂派對</span> 的完美結合，夏日最迷人的微醺島嶼氛圍。</p></div></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-product" class="page-section">
+            <section class="menu-dark-bg">
+                <div class="container">
+                    <div class="section-title-area">
+                        <p>Bistro & Bar Menu</p>
+                        <h2>海隅 19 道主題精選餐單</h2>
+                    </div>
+                    
+                    <div class="menu-header-images">
+                        <img src="images/菜單1.png" alt="宣傳海報">
+                        <img src="images/菜單2.png" alt="詳細菜單">
+                    </div>
+                    
+                    <h3 class="menu-category-title">Starters │ 海岸前菜</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/香蒜奶油淡菜.png" alt="香蒜奶油淡菜"></div>
+                            <div class="product-info-box">
+                                <h3>① 香蒜奶油淡菜</h3>
+                                <p class="desc"><b>【海隅深夜經典】</b> 嚴選當季肥美現撈活淡菜，熗入白葡萄酒與法國頂級奶油文火細緻慢燉。蒜香乳香完美包裹，附現烤法式長棍麵包沾裹享用。這是今晚海風與營火間，最奢侈的開場白。</p>
+                                <div class="price-line">NT$ 320</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/酥炸魷魚圈.png" alt="酥炸魷魚圈"></div>
+                            <div class="product-info-box">
+                                <h3>② 酥炸魷魚圈</h3>
+                                <p class="desc"><b>【營火解壓必點】</b> 剛從黑潮捕獲的鮮嫩魷魚，輕裹一層極薄麵衣高溫秒炸。卡滋咬下的瞬間外酥內Q、甘甜鮮汁在口中爆發！佐以手工現調蜂蜜塔塔醬，酥脆不油膩，是深夜小酌最完美的靈魂伴侶。</p>
+                                <div class="price-line">NT$ 280</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海岸炸魚薯條.png" alt="海岸炸魚薯條"></div>
+                            <div class="product-info-box">
+                                <h3>③ 海岸炸魚薯條</h3>
+                                <p class="desc"><b>【公路旅行浪潮】</b> 嚴選肉質細緻無刺的深海魚排，裹上現調冰鎮啤酒麵糊炸至金黃。豆腐般雪白嫩滑的魚肉與美式香脆薯條相得益彰，擠上現榨青檸原汁，大口咬下，瞬間置身熱帶加州海灘。</p>
+                                <div class="price-line">NT$ 360</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炙燒鮪魚塔塔.png" alt="炙燒鮪魚塔塔"></div>
+                            <div class="product-info-box">
+                                <h3>④ 炙燒鮪魚塔塔</h3>
+                                <p class="desc"><b>【極致美學冷前菜】</b> 頂級黃鰭鮪魚切丁，經主廚微火炙燒鎖住豐厚油脂與煙燻香氣，拌入完熟酪梨與現切紅洋蔥。微酸柑橘油醋汁巧妙提鮮，冰爽綿密、層次繁複，在舌尖激盪出最華麗的黑潮交響樂。</p>
+                                <div class="price-line">NT$ 420</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Pasta │ 海風義大利麵</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/奶油干貝義大利麵.png" alt="奶油干貝義大利麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑤ 奶油干貝義大利麵</h3>
+                                <p class="desc"><b>【奢華頂級強打】</b> 特選杜蘭小麥麵條保有完美彈牙麵芯（Al Dente），裹滿帕瑪森乾酪與鮮奶油熬製的特濃白醬。上方霸氣鋪上兩顆微焦、內裡極致水嫩的北海道生食級巨型大干貝，乳香海味在口中交織出奢侈極限。</p>
+                                <div class="price-line">NT$ 480</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/蒜香白酒蛤蜊麵.png" alt="蒜香白酒蛤蜊麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑥ 蒜香白酒蛤蜊麵</h3>
+                                <p class="desc"><b>【不敗經典當家】</b> 最考驗火候的台意跨界清炒。爆香鮮蒜與朝天椒，熗入頂級白葡萄酒，激發出滿滿每日港口直送蛤蜊的原始甘甜。麵條徹底吸飽濃縮的海味原汁，清爽微辣，帶有濃烈且純粹的浪花香氣。</p>
+                                <div class="price-line">NT$ 420</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海膽奶油海鮮麵.png" alt="海膽奶油海鮮麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑦ 海膽奶油海鮮麵</h3>
+                                <p class="desc"><b>【老饕瘋狂推薦】</b> 首席主廚將日本頂級現磨海膽融化於鮮奶油中，慢火熬煮出極具視覺張力的金黃色醬汁。起鍋前加入大鮮蝦與時令海鮮翻炒，海膽的濃醇甘甜與海鮮的彈牙在口中化開，濃醇奢華令人無法自拔。</p>
+                                <div class="price-line">NT$ 560</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/辣味海鮮墨魚麵.png" alt="辣味海鮮墨魚麵"></div>
+                            <div class="product-info-box">
+                                <h3>⑧ 辣味海鮮墨魚麵</h3>
+                                <p class="desc"><b>【深夜侵略極味】</b> 散發神秘魅力的純黑墨魚囊麵條。揉合主廚乾辣椒與現磨黑胡椒爆炒，帶出具有煙燻層次的微辣口感。豐富配料包含高溫嫩煎的沿海大草蝦與黑潮中卷，鮮辣過癮、海味十足，是搭配冰鎮精釀的終極殺手。</p>
+                                <div class="price-line">NT$ 520</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Mains │ 主廚主餐</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炭烤牛排套餐.png" alt="炭烤牛排套餐"></div>
+                            <div class="product-info-box">
+                                <h3>⑨ 炭烤牛排套餐</h3>
+                                <p class="desc"><b>【 Prime 級頂級饗宴】</b> 嚴選冷藏熟成原塊牛排，高溫炭火精準炙烤至完美的夢幻五分熟。瞬間鎖住濃郁炭香，內裡肉質呈現粉嫩多汁、入口即化。附爐烤香料時蔬與黑松露薯泥，灑上海鹽便是對靈魂的最高款待。</p>
+                                <div class="price-line">NT$ 780</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/爐烤迷迭香戰斧豬排.png" alt="爐烤迷迭香戰斧豬排"></div>
+                            <div class="product-info-box">
+                                <h3>⑩ 爐烤迷迭香戰斧豬排</h3>
+                                <p class="desc"><b>【職人舒肥巨獻】</b> 厚切帶骨台灣極品戰斧。經數小時低溫舒肥確保肉質極致軟嫩，塗抹新鮮迷迭香大蒜油，高溫爐烤出誘人的焦糖化脆皮。油脂豐厚、肉質肉汁飽滿極具彈性，佐以特製紅酒波特醬汁。</p>
+                                <div class="price-line">NT$ 680</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/香煎鮭魚海岸餐盤.png" alt="香煎鮭魚海岸餐盤"></div>
+                            <div class="product-info-box">
+                                <h3>⑪ 香煎鮭魚海岸餐盤</h3>
+                                <p class="desc"><b>【輕奢健康潮食】</b> 嚴選大西洋厚切鮭魚排，職人火候將魚皮煎至如洋芋片般香脆可口，內裡鮭魚肉保持在多汁粉嫩的完美熟度。底襯溫熱的藜麥沙拉與鮮嫩時蔬，佐以法式蒔蘿青醬，清爽無負擔。</p>
+                                <div class="price-line">NT$ 720</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/炙燒海鮮拼盤.png" alt="炙燒海鮮拼盤"></div>
+                            <div class="product-info-box">
+                                <h3>⑫ 炙燒海鮮拼盤</h3>
+                                <p class="desc"><b>【海隅終極王牌】</b> 凝聚整片黑潮精華的華麗劇場！野生巨型草蝦、炙燒北海道干貝、現烤澎湖透抽與馬祖活淡菜齊聚一堂。純炭火高溫封汁不加繁複調味，輕灑海鹽與現榨黃金青檸汁，直擊食材的極致鮮甜原味。</p>
+                                <div class="price-line">NT$ 1,280</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Cocktails │ 微醺調酒</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海岸微醺.png" alt="海岸微醺"></div>
+                            <div class="product-info-box">
+                                <h3>⑬ 海岸微醺 Coast Breeze</h3>
+                                <p class="desc"><b>【網美必點冠軍】</b> 絕美蔚藍漸層重現夏日波光粼粼。倫敦乾琴酒（Gin）打底，融入藍柑橘酒與現榨青檸，最後注入細緻氣泡。微甜清爽、酸甜冰爽，自帶悠長海風感，今晚的微醺，從這裡開始。</p>
+                                <div class="price-line">NT$ 320</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/藍色珊瑚.png" alt="藍色珊瑚"></div>
+                            <div class="product-info-box">
+                                <h3>⑭ 藍色珊瑚 Blue Coral</h3>
+                                <p class="desc"><b>【島嶼度假私藏】</b> 彷彿將熱帶陽光直接裝進玻璃杯。古巴白蘭姆酒（Rum）微醺打底，迷幻海藍在杯中散開，大膽撞入濃郁椰奶與酸甜現榨鳳梨汁。口感滑順綿密、奶香熱帶果香四溢，是沙灘假期的代名詞。</p>
+                                <div class="price-line">NT$ 340</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/落日.png" alt="落日"></div>
+                            <div class="product-info-box">
+                                <h3>⑮ 落日 Sunset Wave</h3>
+                                <p class="desc"><b>【落日派對必備】</b> 致敬海隅最著名的魔幻日落餘暉。頂級伏特加（Vodka）基底完美調和熱情百香果與新鮮紅石榴柳橙汁。緋紅漸層如同漫天晚霞，微醺果香濃郁、酸甜開胃，是沙灘音樂派對的最佳良伴。</p>
+                                <div class="price-line">NT$ 330</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/月光海.png" alt="月光海"></div>
+                            <div class="product-info-box">
+                                <h3>⑯ 月光海 Moonlight Sea</h3>
+                                <p class="desc"><b>【深夜靈魂放空】</b> 捕捉銀色月光倒影在深夜海面的靜謐意境。龍舌蘭（Tequila）底注入新鮮荔枝原汁與接骨木花香，杯緣抹上一圈天然海鹽現打的輕盈慕斯。鹹甜交織、極具文青大人感，純粹而悠長。</p>
+                                <div class="price-line">NT$ 350</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h3 class="menu-category-title">Dessert │ 甜點</h3>
+                    <div class="card-container">
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/海鹽焦糖巴斯克.png" alt="海鹽焦糖巴斯克"></div>
+                            <div class="product-info-box">
+                                <h3>⑰ 海鹽焦糖巴斯克</h3>
+                                <p class="desc"><b>【每日上限限量】</b> 法國頂級奶油乳酪高溫烘烤。誘人的微苦深焦糖外皮下，包裹著半熟濕潤、入口即化的細緻絲綢內餡。表面輕灑布列塔尼鹽之花提鮮，鹹甜交織、濃郁不膩，作為今晚酒食劇場的壓軸謝幕。</p>
+                                <div class="price-line">NT$ 220</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/椰香奶酪.png" alt="椰香奶酪"></div>
+                            <div class="product-info-box">
+                                <h3>⑱ 椰香奶酪</h3>
+                                <p class="desc"><b>【純手作不加一滴水】</b> 契合島嶼夏夜的極簡甜品。台灣在地鮮乳與南洋特選椰奶黃金調配，質地如同絲綢般滑嫩細緻，含在口中隨體溫溫柔化開。表面灑滿烤堅果碎與椰絲，兼具多層次香脆嚼感。</p>
+                                <div class="price-line">NT$ 180</div>
+                            </div>
+                        </div>
+                        <div class="menu-product-card">
+                            <div class="product-img-box"><img src="images/熔岩巧克力蛋糕.png" alt="熔岩巧克力蛋糕"></div>
+                            <div class="product-info-box">
+                                <h3>⑲ 熔岩巧克力蛋糕</h3>
+                                <p class="desc"><b>【華麗的靈魂終章】</b> 70%法式苦甜巧克力海綿蛋糕體。用湯匙劃開的瞬間，溫熱濃郁的巧克力濃漿如熔岩般優雅流出。搭配一球冰涼的頂級香草冰淇淋，冰與火的雙重碰撞，在舌尖留下永恆的幸福感。</p>
+                                <div class="price-line">NT$ 260</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="page-booking" class="page-section menu-dark-bg">
+            <div class="container">
+                <div class="section-title-area">
+                    <p>Reservation Policy</p>
+                    <h2>海隅訂位與用餐須知</h2>
+                </div>
+                <div class="booking-notice-wrapper">
+                    <ul class="booking-list">
+                        <li>
+                            <i class="fas fa-users-cog"></i>
+                            <div>
+                                <h4>線上預約限制</h4>
+                                <p>網路預約訂位以 <span>1–8 人</span> 為限；8 人以上包場、慶生活動與企業聚餐需求，請來電由專人協助安排。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-clock"></i>
+                            <div>
+                                <h4>座位保留時間</h4>
+                                <p>用餐當日將保留座位 <span>15 分鐘</span>，逾時將依現場候位狀況重新安排座位，恕無法保證原預訂席次。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="far fa-calendar-alt"></i>
+                            <div>
+                                <h4>熱門時段建議</h4>
+                                <p>假日、國定假日與特殊活動期間，建議提前 <span>7–14 日</span> 完成預約，以確保理想用餐時段與海景席位。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-glass-cheers"></i>
+                            <div>
+                                <h4>特殊營位與客製服務</h4>
+                                <p>星空露天營火區、VIP 靠海第一排、沙灘包場區與求婚佈置服務，皆需提前預訂與支付訂金。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-utensils"></i>
+                            <div>
+                                <h4>飲食禁忌備註</h4>
+                                <p>如有生日慶祝、紀念日、求婚安排、素食需求、過敏原 or 特殊飲食禁忌，請於訂位時提前備註。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-ban"></i>
+                            <div>
+                                <h4>攜帶物品規範</h4>
+                                <p>為維護現場用餐品質與其他旅客權益，店內禁止攜帶外食、飲品與寵物入內（導盲犬除外）。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-dollar-sign"></i>
+                            <div>
+                                <h4>最低消費限制</h4>
+                                <p>本店低消為每人一份主餐或飲品。<span>120 公分</span> 以下孩童免低消限制。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-calendar-times"></i>
+                            <div>
+                                <h4>變更與取消政策</h4>
+                                <p>若需取消或更改訂位，請於用餐日前 <span>24 小時</span> 完成通知。特殊活動與包場訂位恕不接受當日取消。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-cloud-sun-rain"></i>
+                            <div>
+                                <h4>天候不可抗力因素</h4>
+                                <p>如遇颱風、豪雨、海岸管制、天候不佳 or 不可抗力因素，店家保有活動異動與座位調整權利。</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <div>
+                                <h4>信用評價規範</h4>
+                                <p>若訂位後無故未到且未提前通知，系統將可能暫停後續線上訂位權限，敬請見諒。</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-order" class="page-section">
+            <div class="container">
+                <div class="section-title-area" style="margin-top: 30px; margin-bottom: 20px;">
+                    <p>Online Order</p>
+                    <h2>餐點訂購</h2>
+                </div>
+                <div class="order-box">
+                    <iframe name="hidden_iframe" style="display:none;"></iframe>
+                    <form id="orderForm" method="POST" target="hidden_iframe" action="https://docs.google.com/forms/u/0/d/e/1FAIpQLSeRERMZZ6HTEF0LfnffYtOzl9lxtOEmMqFhroUhl2fL2d9TLQ/formResponse">
+                        <div class="form-group">
+                            <label>姓名 Name</label>
+                            <input type="text" id="name" class="form-control" placeholder="請輸入您的姓名" required>
+                        </div>
+                        <div class="form-group">
+                            <label>電話 Phone</label>
+                            <input type="tel" id="phone" class="form-control" placeholder="請輸入聯絡電話" required>
+                        </div>
+                        <div class="form-group">
+                            <label>用餐日期 Date</label>
+                            <input type="date" id="bookingDate" class="form-control date-picker-custom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>用餐時間 Time</label>
+                            <input type="time" id="bookingTime" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>用餐人數 Guests</label>
+                            <input type="number" id="guests" class="form-control" placeholder="請輸入人數" min="1" oninput="if(this.value !== '' && this.value < 1) this.value = 1;" required>
+                        </div>
+                        <div class="form-group">
+                            <label>特殊需求備註</label>
+                            <textarea id="note" class="form-control" rows="4" placeholder="例如：靠窗座位、生日慶祝、素食需求..."></textarea>
+                        </div>
+                        <button type="submit" class="btn-submit-order" id="submitBtn">
+                            確認送出海隅訂單
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div id="page-contact" class="page-section">
+            <div class="container" style="max-width: 1000px;">
+                <div class="section-title-area" style="margin-top: 30px; margin-bottom: 50px;">
+                    <p>CONNECT WITH US</p>
+                    <h2 style="color: #0B192C;">聯絡海隅</h2>
+                </div>
+                <div class="contact-row-light">
+                    <div class="contact-left-box">
+                        <div class="contact-icon-circle"><i class="fas fa-map-marker-alt"></i></div>
+                        <div class="contact-text-box">
+                            <h3>服務中心 │ Service Center</h3>
+                            <p>新北市貢寮區海隅路 88 號 (示範特區) │ 營業時間 11:00 - 02:00</p>
+                        </div>
+                    </div>
+                    <a href="#page-home" onclick="switchPage('home')" class="btn-contact-action">查看首頁</a>
+                </div>
+                <div class="contact-row-light">
+                    <div class="contact-left-box">
+                        <div class="contact-icon-circle"><i class="fas fa-phone-alt"></i></div>
+                        <div class="contact-text-box">
+                            <h3>餐點訂購與專線 │ Catering & Reservations</h3>
+                            <p>聯絡電話：02-1234-5678 │ 最後點餐時間為凌晨 00:30</p>
+                        </div>
+                    </div>
+                    <a href="#page-order" onclick="switchPage('order')" class="btn-contact-action">立即訂位</a>
+                </div>
+                <div class="contact-row-light">
+                    <div class="contact-left-box">
+                        <div class="contact-icon-circle"><i class="fas fa-glass-cheers"></i></div>
+                        <div class="contact-text-box">
+                            <h3>商務包場與活動 │聚會、求婚、企業聚餐</h3>
+                            <p>網路預約以 1–8 人為限；8 人以上大型包場與慶祝活動請來電洽詢</p>
+                        </div>
+                    </div>
+                    <a href="tel:02-1234-5678" class="btn-contact-action">專人服務</a>
+                </div>
+                <div class="contact-row-light">
+                    <div class="contact-left-box">
+                        <div class="contact-icon-circle"><i class="far fa-envelope"></i></div>
+                        <div class="contact-text-box">
+                            <h3>電子信箱 │ Email Liaison</h3>
+                            <p>如果您有任何意見回饋或合作提案，歡迎隨時來信：seacorner@email.com</p>
+                        </div>
+                    </div>
+                    <a href="mailto:seacorner@email.com" class="btn-contact-action">發送郵件</a>
+                </div>
+                <div class="full-width-map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14457.174411136934!2d121.93335205541991!3d25.058032700000003!2m3!1f0!2f0!3f0!2m3!1i1024!2i768!4f13.1!3m3!1m2!1s0x345d5ad175317789%3A0x643f8e58f0000000!2z56aP6ZqG5rW357Gv!5e0!3m2!1szh-TW!2stw!4v1700000000000!5m2!1szh-TW!2stw" width="100%" height="100%" style="border:0; border-radius: 4px;" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+            <div style="height: 60px;"></div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-copyright">
+            <p>© 2026 SEA CORNER 海隅餐酒館 版權所有</p>
+            <p class="edu-notice">11402餐旅資訊管理_第X組成果報告示範</p>
+        </div>
+        <div class="footer-sns">
+            <a href="#" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-line"></i></a>
+            <a href="#"><i class="fas fa-phone"></i></a>
+        </div>
+    </footer>
+
+    <script>
+        // 頁面切換控制功能
+        function switchPage(pageId) {
+            const sections = document.querySelectorAll('.page-section');
+            sections.forEach(sec => sec.classList.remove('active-page'));
+
+            const buttons = document.querySelectorAll('.nav-container nav ul li button');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(`page-${pageId}`).classList.add('active-page');
+            const targetBtn = document.getElementById(`btn-${pageId}`);
+            if(targetBtn) targetBtn.classList.add('active');
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 首頁雙卡片 1500px 懸浮立體動態效果
+        document.querySelectorAll('.floating-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px)';
+                card.style.boxShadow = '0 35px 75px rgba(11, 25, 44, 0.4)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0)';
+                card.style.boxShadow = '0 25px 60px rgba(11, 25, 44, 0.2)';
+            });
+        });
+
+        // 動態鎖定表單日期與時間：不能選擇過去的時間
+        window.addEventListener('DOMContentLoaded', () => {
+            const dateInput = document.getElementById('bookingDate');
+            const timeInput = document.getElementById('bookingTime');
+
+            const today = new Date();
+            const yyyy = today.getFullYear();
+            const mm = String(today.getMonth() + 1).padStart(2, '0');
+            const dd = String(today.getDate()).padStart(2, '0');
+            const todayStr = `${yyyy}-${mm}-${dd}`;
+
+            dateInput.min = todayStr;
+
+            function updateMinTime() {
+                const now = new Date();
+                const currentHour = String(now.getHours()).padStart(2, '0');
+                const currentMinute = String(now.getMinutes()).padStart(2, '0');
+                const currentTimeStr = `${currentHour}:${currentMinute}`;
+                
+                if (dateInput.value === todayStr) {
+                    timeInput.min = currentTimeStr;
+                    if (timeInput.value && timeInput.value < currentTimeStr) {
+                        timeInput.value = currentTimeStr;
+                    }
+                } else {
+                    timeInput.removeAttribute('min');
+                }
+            }
+
+            dateInput.addEventListener('change', updateMinTime);
+            timeInput.addEventListener('focus', updateMinTime);
+        });
+
+        // Google Sheet 巨集表單傳送異步連動控制功能
+        const scriptURL = 'https://script.google.com/macros/s/XXXXX/exec';
+        const form = document.getElementById('orderForm');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', e => {
+            e.preventDefault(); // 攔截傳統跳轉，改用背景傳送
+            
+            submitBtn.disabled = true;
+            submitBtn.innerText = '訂單同步中...';
+
+            const formData = new FormData();
+            formData.append('timestamp', new Date().toLocaleString());
+            formData.append('name', document.getElementById('name').value);
+            formData.append('phone', document.getElementById('phone').value);
+            formData.append('date', document.getElementById('bookingDate').value);
+            formData.append('time', document.getElementById('bookingTime').value);
+            formData.append('guests', document.getElementById('guests').value);
+            formData.append('note', document.getElementById('note').value);
+
+            if(scriptURL.includes('XXXXX')) {
+                setTimeout(() => {
+                    alert(' 🎉  訂單已成功模擬傳送！(正式交作業前，請記得將 scriptURL 置換為小組的 Google Sheet 巨集網址喔！)');
+                    form.reset();
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = '確認送出海隅訂單';
+                }, 1000);
+                return;
+            }
+
+            fetch(scriptURL, { method: 'POST', body: formData })
+                .then(response => {
+                    alert(' 🎉  訂單成功送出！資料已順利記錄至後端 Google Sheet。');
+                    form.reset();
+                })
+                .catch(error => {
+                    console.error('Error!', error.message);
+                    alert(' ❌  連線發送失敗，請檢查 Apps Script 的發布權限是否設為所有人。');
+                })
+                .finally(() => {
+                    submitBtn.disabled = false;
+                    submitBtn.innerText = '確認送出海隅訂單';
+                });
+        });
+    </script>
+</body>
+</html>
